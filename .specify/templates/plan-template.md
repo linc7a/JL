@@ -17,21 +17,28 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
+**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]
+**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
+**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
+**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]
 **Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
+**Project Type**: [single/web/mobile - determines source structure]
+**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
+**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]
 **Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+Based on MP Constitution v1.1.0, all plans must verify compliance with these principles:
+- I. Technology Stack Lock-in: Verify tech stack matches Python≥3.11 + Flask (v2.x) + LangChain (v0.1.x) + SQLite (backend) and Vue3 + Tailwind (frontend)
+- II. Security Requirements: Ensure bcrypt password encryption and JWT ≤24h expiration
+- III. UI/UX Requirements: Confirm Chinese language priority, dark/light mode support, and responsive design (≤576px mobile compatibility)
+- IV. File Upload Constraints: Validate file size limits (50MB) and accepted formats (.csv/.xlsx for carbon data, .pdf/.docx/.txt for policy documents) with specific MIME type guidance
+- V. Data Isolation: Implement multi-tenant isolation by group_id with appropriate access controls enforced at both API and database levels
+- Additional Constraints: Log sensitive operations to audit_log table
+- System Requirements: Support offline mode for local knowledge base analysis
 
 ## Project Structure
 

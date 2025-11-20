@@ -18,6 +18,13 @@ description: "Task list template for feature implementation"
 - **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
 - Include exact file paths in descriptions
 
+Per MP Constitution v1.1.0, all tasks must consider these principle-driven requirements:
+- Security: All tasks involving user data or authentication must implement bcrypt password encryption
+- Multi-tenancy: Tasks handling policy or knowledge data must implement group_id isolation
+- Audit Logging: Tasks performing sensitive operations must include audit_log entries
+- Offline Support: Tasks interacting with external services should plan for offline fallbacks
+- File Handling: Tasks managing uploads must enforce size/format constraints with specific MIME type validation
+
 ## Path Conventions
 
 - **Single project**: `src/`, `tests/` at repository root
@@ -25,21 +32,21 @@ description: "Task list template for feature implementation"
 - **Mobile**: `api/src/`, `ios/src/` or `android/src/`
 - Paths shown below assume single project - adjust based on plan.md structure
 
-<!-- 
+<!--
   ============================================================================
   IMPORTANT: The tasks below are SAMPLE TASKS for illustration purposes only.
-  
+
   The /speckit.tasks command MUST replace these with actual tasks based on:
   - User stories from spec.md (with their priorities P1, P2, P3...)
   - Feature requirements from plan.md
   - Entities from data-model.md
   - Endpoints from contracts/
-  
+
   Tasks MUST be organized by user story so each story can be:
   - Implemented independently
   - Tested independently
   - Delivered as an MVP increment
-  
+
   DO NOT keep these sample tasks in the generated tasks.md file.
   ============================================================================
 -->
@@ -62,8 +69,8 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
+- [ ] T004 Setup database schema and migrations framework with audit_log table (operator, action, target, ip, ua, timestamp)
+- [ ] T005 [P] Implement authentication/authorization framework with bcrypt password encryption and JWT (≤24h expiration)
 - [ ] T006 [P] Setup API routing and middleware structure
 - [ ] T007 Create base models/entities that all stories depend on
 - [ ] T008 Configure error handling and logging infrastructure
@@ -153,9 +160,11 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] TXXX [P] Documentation updates in docs/
 - [ ] TXXX Code cleanup and refactoring
 - [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
+- [ ] TXXX [P] Unit tests ensuring ≥85% coverage per MP Constitution
+- [ ] TXXX [P] Interface tests using pytest + Flask client per MP Constitution
+- [ ] TXXX [P] End-to-end tests covering "register-login-upload-analyze-chat" flow with Cypress per MP Constitution
 - [ ] TXXX Security hardening
-- [ ] TXXX Run quickstart.md validation
+- [ ] TXXX Run quickstart.md validation including offline mode functionality
 
 ---
 

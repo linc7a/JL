@@ -1,50 +1,48 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- Sync Impact Report:
+Version change: 1.0.0 → 1.1.0
+Modified principles:
+- I. Technology Stack Lock-in: Added explicit version requirements for Flask and LangChain
+- IV. File Upload Constraints: Clarified acceptable file formats with specific MIME type guidance
+- V. Data Isolation: Enhanced description of multi-tenant access controls
+Added sections:
+None
+Templates requiring updates:
+- .specify/templates/plan-template.md ✅ updated
+- .specify/templates/spec-template.md ✅ updated
+- .specify/templates/tasks-template.md ✅ updated
+Deferred items:
+- RATIFICATION_DATE: TODO(RATIFICATION_DATE): Original adoption date needs to be determined
+-->
+
+# MP Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Technology Stack Lock-in
+Backend MUST use Python≥3.11 with Flask (v2.x) and LangChain (v0.1.x), with SQLite as database. Frontend MUST use Vue3 with Tailwind CSS. No other languages or heavy databases are permitted.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Security Requirements
+All passwords MUST be encrypted with bcrypt and stored in users table hashed_password field. JWT tokens MUST have expiration time no greater than 24 hours.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. UI/UX Requirements
+UI MUST be in Chinese language by default, with support for dark/light mode switching. Layout MUST be responsive using either Bootstrap or Tailwind, ensuring proper display on mobile devices (≤576px screen width).
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. File Upload Constraints
+Each file upload MUST be limited to 50 MB maximum. Carbon emission data files MUST be restricted to .csv (text/csv) or .xlsx (application/vnd.openxmlformats-officedocument.spreadsheetml.sheet) formats. Policy documents MUST only accept .pdf (application/pdf), .docx (application/vnd.openxmlformats-officedocument.wordprocessingml.document), or .txt (text/plain) formats.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Data Isolation
+Policy URL database and knowledge base content MUST be isolated by tenant (group_id). Super administrators MUST see global content, while regular users MUST only see approved entries. Access controls MUST be enforced at both API and database levels.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Additional Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+All sensitive operations (password reset, role changes, knowledge base deletion) MUST be logged in audit_log table with fields: operator, action, target, ip, ua, timestamp.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## System Requirements
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+System MUST support "offline mode" where even if MCP crawler fails, the system can still perform analysis using local knowledge base and notify the user appropriately.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Constitution supersedes all other practices. Amendments require documentation, approval, and migration plan. All PRs and reviews MUST verify compliance with these principles. Refer to implementation guidance in .specify/templates/ for runtime development practices.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.1.0 | **Ratified**: TODO(RATIFICATION_DATE): Original adoption date needs to be determined | **Last Amended**: 2025-11-20
