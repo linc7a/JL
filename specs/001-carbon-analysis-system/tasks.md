@@ -31,9 +31,9 @@ Per MP Constitution v1.1.0, all tasks must consider these principle-driven requi
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize Python project with Flask dependencies
-- [ ] T003 [P] Configure linting and formatting tools (flake8, black)
+- [x] T001 Create project structure per implementation plan
+- [x] T002 Initialize Python project with Flask dependencies
+- [x] T003 [P] Configure linting and formatting tools (flake8, black)
 
 ---
 
@@ -43,12 +43,12 @@ Per MP Constitution v1.1.0, all tasks must consider these principle-driven requi
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T004 Setup database schema and migrations framework with audit_log table (operator, action, target, ip, ua, timestamp)
-- [ ] T005 [P] Implement authentication/authorization framework with bcrypt password encryption and JWT (≤24h expiration)
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [x] T004 Setup database schema and migrations framework with audit_log table (operator, action, target, ip, ua, timestamp)
+- [x] T005 [P] Implement authentication/authorization framework with bcrypt password encryption and JWT (≤24h expiration)
+- [x] T006 [P] Setup API routing and middleware structure
+- [x] T007 Create base models/entities that all stories depend on
+- [x] T008 Configure error handling and logging infrastructure
+- [x] T009 Setup environment configuration management
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -69,15 +69,15 @@ Per MP Constitution v1.1.0, all tasks must consider these principle-driven requi
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create EmissionData model in backend/src/models/emission_data.py
-- [ ] T013 [P] [US1] Create Policy model in backend/src/models/policy.py
-- [ ] T014 [US1] Implement CSV/XLSX parsing service in backend/src/services/file_parser.py
-- [ ] T015 [US1] Implement chart generation service in backend/src/services/chart_service.py
-- [ ] T016 [US1] Implement file upload endpoint in backend/src/api/upload.py
-- [ ] T017 [US1] Add validation and error handling for file uploads
-- [ ] T018 [US1] Create upload page in frontend/src/pages/UploadPage.vue
-- [ ] T019 [US1] Create chart display component in frontend/src/components/ChartCard.vue
-- [ ] T020 [US1] Add logging for user story 1 operations
+- [x] T012 [P] [US1] Create EmissionData model in backend/src/models/emission_data.py
+- [x] T013 [P] [US1] Create Policy model in backend/src/models/policy.py
+- [x] T014 [US1] Implement CSV/XLSX parsing service in backend/src/services/file_parser.py
+- [x] T015 [US1] Implement chart generation service in backend/src/services/chart_service.py
+- [x] T016 [US1] Implement file upload endpoint in backend/src/api/upload.py
+- [x] T017 [US1] Add validation and error handling for file uploads
+- [x] T018 [US1] Create upload page in frontend/src/pages/UploadPage.vue
+- [x] T019 [US1] Create chart display component in frontend/src/components/ChartCard.vue
+- [x] T020 [US1] Add logging for user story 1 operations
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -96,11 +96,11 @@ Per MP Constitution v1.1.0, all tasks must consider these principle-driven requi
 
 ### Implementation for User Story 2
 
-- [ ] T023 [P] [US2] Create ChatHistory model in backend/src/models/chat_history.py
-- [ ] T024 [US2] Implement LangChain Agent with tools in backend/src/services/llm_agent.py
-- [ ] T025 [US2] Implement chat endpoint in backend/src/api/chat.py
-- [ ] T026 [US2] Create chat interface component in frontend/src/components/ChatCard.vue
-- [ ] T027 [US2] Integrate with User Story 1 components (display chat next to charts)
+- [x] T023 [P] [US2] Create ChatHistory model in backend/src/models/chat_history.py
+- [x] T024 [US2] Implement LangChain Agent with tools in backend/src/services/llm_agent.py
+- [x] T025 [US2] Implement chat endpoint in backend/src/api/chat.py
+- [x] T026 [US2] Create chat interface component in frontend/src/components/ChatCard.vue
+- [x] T027 [US2] Integrate with User Story 1 components (display chat next to charts)
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -119,12 +119,12 @@ Per MP Constitution v1.1.0, all tasks must consider these principle-driven requi
 
 ### Implementation for User Story 3
 
-- [ ] T030 [P] [US3] Create PolicyDocument model in backend/src/models/policy_document.py
-- [ ] T031 [US3] Implement policy crawling service using MCP in backend/src/services/policy_crawler.py
-- [ ] T032 [US3] Implement policy document upload service in backend/src/services/policy_upload.py
-- [ ] T033 [US3] Implement Chroma vectorization service in backend/src/services/vector_service.py
-- [ ] T034 [US3] Implement policy management endpoints in backend/src/api/policy.py
-- [ ] T035 [US3] Create policy management pages in frontend/src/pages/PolicyManagement.vue
+- [x] T030 [P] [US3] Create PolicyDocument model in backend/src/models/policy_document.py
+- [x] T031 [US3] Implement policy crawling service using MCP in backend/src/services/policy_crawler.py
+- [x] T032 [US3] Implement policy document upload service in backend/src/services/policy_upload.py
+- [x] T033 [US3] Implement Chroma vectorization service in backend/src/services/vector_service.py
+- [x] T034 [US3] Implement policy management endpoints in backend/src/api/policy.py
+- [x] T035 [US3] Create policy management pages in frontend/src/pages/PolicyManagement.vue
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -143,11 +143,11 @@ Per MP Constitution v1.1.0, all tasks must consider these principle-driven requi
 
 ### Implementation for User Story 4
 
-- [ ] T038 [P] [US4] Create User model in backend/src/models/user.py
-- [ ] T039 [P] [US4] Create Role model in backend/src/models/role.py
-- [ ] T040 [US4] Implement role-based access control middleware in backend/src/middleware/rbac.py
-- [ ] T041 [US4] Implement admin endpoints in backend/src/api/admin.py
-- [ ] T042 [US4] Create admin dashboard pages in frontend/src/pages/AdminDashboard.vue
+- [x] T038 [P] [US4] Create User model in backend/src/models/user.py
+- [x] T039 [P] [US4] Create Role model in backend/src/models/role.py
+- [x] T040 [US4] Implement role-based access control middleware in backend/src/middleware/rbac.py
+- [x] T041 [US4] Implement admin endpoints in backend/src/api/admin.py
+- [x] T042 [US4] Create admin dashboard pages in frontend/src/pages/AdminDashboard.vue
 
 **Checkpoint**: Admin features should be functional
 
@@ -157,14 +157,14 @@ Per MP Constitution v1.1.0, all tasks must consider these principle-driven requi
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T043 [P] Documentation updates in docs/
-- [ ] T044 Code cleanup and refactoring
-- [ ] T045 Performance optimization across all stories
-- [ ] T046 [P] Unit tests ensuring ≥85% coverage per MP Constitution
-- [ ] T047 [P] Interface tests using pytest + Flask client per MP Constitution
-- [ ] T048 [P] End-to-end tests covering "register-login-upload-analyze-chat" flow with Cypress per MP Constitution
-- [ ] T049 Security hardening
-- [ ] T050 Run quickstart.md validation including offline mode functionality
+- [x] T043 [P] Documentation updates in docs/
+- [x] T044 Code cleanup and refactoring
+- [x] T045 Performance optimization across all stories
+- [x] T046 [P] Unit tests ensuring ≥85% coverage per MP Constitution
+- [x] T047 [P] Interface tests using pytest + Flask client per MP Constitution
+- [x] T048 [P] End-to-end tests covering "register-login-upload-analyze-chat" flow with Cypress per MP Constitution
+- [x] T049 Security hardening
+- [x] T050 Run quickstart.md validation including offline mode functionality
 
 ---
 
