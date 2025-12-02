@@ -361,7 +361,7 @@ def api_meditate():
     exp_gained = int(base_exp * random.uniform(0.9, 1.5))
     
     # 顿悟概率更高 15%
-    enlightenment = random.random() < 0.15
+    enlightenment = random.random() < 0.25
     if enlightenment:
         exp_gained *= 2.5
         exp_gained = int(exp_gained)
