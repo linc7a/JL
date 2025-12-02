@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>剑来·修仙录</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="game-header">
+            <h1>⚔️ 剑来·修仙录</h1>
+            <p class="subtitle">问剑天下，一剑破万法</p>
+        </header>
+
+        <main class="home-content">
+            <div class="logo-container">
+                <div class="sword-animation">
+                    <div class="sword"></div>
+                    <div class="glow"></div>
+                </div>
+            </div>
+
+            <div class="intro-text">
+                <p>天地为炉，万物为铜。</p>
+                <p>阴阳为炭，造化为工。</p>
+                <p>修行之路，始于足下。</p>
+            </div>
+
+            <div class="button-group">
+                <a href="{{ url_for('login_page') }}" class="btn btn-primary">登录</a>
+                <a href="{{ url_for('register_page') }}" class="btn btn-secondary">注册</a>
+            </div>
+
+            <div class="game-features">
+                <div class="feature">
+                    <span class="feature-icon">🗡️</span>
+                    <span>剑道修行</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">⛰️</span>
+                    <span>探索秘境</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">💎</span>
+                    <span>装备收集</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🏔️</span>
+                    <span>门派修炼</span>
+                </div>
+            </div>
+        </main>
+
+        <footer class="game-footer">
+            <p>基于烽火戏诸侯《剑来》改编</p>
+        </footer>
+    </div>
+</body>
+</html>

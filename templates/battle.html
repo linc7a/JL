@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>战斗 - 剑来·修仙录</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/battle.css') }}">
+</head>
+<body>
+    <div class="battle-container">
+        <!-- 顶部状态栏 -->
+        <div class="battle-hud">
+            <div class="player-status">
+                <div class="status-name" id="playerName">玩家</div>
+                <div class="status-bars-mini">
+                    <div class="bar-mini hp">
+                        <div class="bar-fill-mini" id="playerHpBar"></div>
+                        <span id="playerHpText">100/100</span>
+                    </div>
+                    <div class="bar-mini mp">
+                        <div class="bar-fill-mini" id="playerMpBar"></div>
+                        <span id="playerMpText">50/50</span>
+                    </div>
+                </div>
+            </div>
+            <div class="battle-info">
+                <div id="comboCounter" class="combo-counter" style="display: none;">
+                    <span class="combo-num">0</span>
+                    <span class="combo-text">连击</span>
+                </div>
+            </div>
+            <div class="enemy-status" id="enemyStatus" style="display: none;">
+                <div class="status-name" id="enemyName">敌人</div>
+                <div class="status-bars-mini">
+                    <div class="bar-mini hp">
+                        <div class="bar-fill-mini" id="enemyHpBar"></div>
+                        <span id="enemyHpText">100/100</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏画布 -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- 伤害数字层 -->
+        <div class="damage-numbers" id="damageNumbers"></div>
+
+        <!-- 技能效果层 -->
+        <div class="skill-effects" id="skillEffects"></div>
+
+        <!-- 虚拟摇杆 (移动端) -->
+        <div class="joystick-container" id="joystickContainer">
+            <div class="joystick-base" id="joystickBase">
+                <div class="joystick-stick" id="joystickStick"></div>
+            </div>
+        </div>
+
+        <!-- 技能按钮区 -->
+        <div class="skill-buttons" id="skillButtons">
+            <button class="skill-btn attack-btn" id="btnAttack" data-skill="attack">
+                <span class="skill-icon">⚔️</span>
+                <span class="skill-name">攻击</span>
+            </button>
+            <!-- 技能按钮将动态生成 -->
+        </div>
+
+        <!-- 暂停/菜单按钮 -->
+        <button class="pause-btn" id="pauseBtn">⏸️</button>
+
+        <!-- 暂停菜单 -->
+        <div class="pause-menu" id="pauseMenu" style="display: none;">
+            <div class="pause-content">
+                <h2>暂停</h2>
+                <button class="menu-btn" id="resumeBtn">继续战斗</button>
+                <button class="menu-btn" id="retreatBtn">撤退</button>
+            </div>
+        </div>
+
+        <!-- 战斗结果 -->
+        <div class="battle-result" id="battleResult" style="display: none;">
+            <div class="result-content">
+                <h2 id="resultTitle">战斗胜利</h2>
+                <div class="result-rewards" id="resultRewards"></div>
+                <button class="menu-btn" id="continueBtn">继续</button>
+            </div>
+        </div>
+
+        <!-- 选择对手界面 -->
+        <div class="monster-select" id="monsterSelect">
+            <h2>选择对手</h2>
+            <div class="monster-list" id="monsterList"></div>
+            <button class="back-btn" onclick="location.href='/game'">返回</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/engine.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/battle.js') }}"></script>
+</body>
+</html>

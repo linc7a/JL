@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>剑来·修仙录</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/game.css') }}">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 顶部信息栏 -->
+        <header class="game-top-bar">
+            <div class="character-info" id="characterInfo">
+                <div class="char-name">
+                    <span id="charName">-</span>
+                    <span id="charRealm" class="realm-badge">-</span>
+                </div>
+                <div class="char-sect" id="charSect">-</div>
+            </div>
+            <button class="menu-btn" id="menuBtn">☰</button>
+        </header>
+
+        <!-- 状态栏 -->
+        <div class="status-bars">
+            <div class="status-bar hp-bar">
+                <div class="bar-fill" id="hpBar"></div>
+                <span class="bar-text" id="hpText">HP: -/-</span>
+            </div>
+            <div class="status-bar mp-bar">
+                <div class="bar-fill" id="mpBar"></div>
+                <span class="bar-text" id="mpText">灵力: -/-</span>
+            </div>
+            <div class="status-bar exp-bar">
+                <div class="bar-fill" id="expBar"></div>
+                <span class="bar-text" id="expText">经验: -/-</span>
+            </div>
+        </div>
+
+        <!-- 主内容区 -->
+        <main class="game-main">
+            <!-- 消息区域 -->
+            <div class="message-area" id="messageArea">
+                <div class="message-content" id="messageContent">
+                    欢迎来到剑来世界，开始你的修仙之旅吧！
+                </div>
+            </div>
+
+            <!-- 战斗日志（平时隐藏） -->
+            <div class="battle-log" id="battleLog" style="display: none;">
+                <div class="battle-log-content" id="battleLogContent"></div>
+                <button class="btn btn-small" onclick="closeBattleLog()">关闭</button>
+            </div>
+
+            <!-- 属性面板 -->
+            <div class="stats-panel" id="statsPanel">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">攻击</span>
+                        <span class="stat-value" id="statAttack">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">防御</span>
+                        <span class="stat-value" id="statDefense">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">神识</span>
+                        <span class="stat-value" id="statSpirit">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">气运</span>
+                        <span class="stat-value" id="statLuck">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">灵石</span>
+                        <span class="stat-value" id="statStones">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">战绩</span>
+                        <span class="stat-value" id="statBattles">-</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 底部导航 -->
+        <nav class="game-nav">
+            <button class="nav-btn active" data-tab="main">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">主页</span>
+            </button>
+            <button class="nav-btn" data-tab="equipment">
+                <span class="nav-icon">⚔️</span>
+                <span class="nav-text">装备</span>
+            </button>
+            <button class="nav-btn" data-tab="skills">
+                <span class="nav-icon">📖</span>
+                <span class="nav-text">技能</span>
+            </button>
+            <button class="nav-btn" data-tab="info">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">境界</span>
+            </button>
+        </nav>
+
+        <!-- 操作按钮区 -->
+        <div class="action-bar" id="actionBar">
+            <button class="action-btn cultivate" id="btnCultivate" onclick="cultivate()">
+                <span class="action-icon">🧘</span>
+                <span>修炼</span>
+                <span class="cooldown-text" id="cultivateCd"></span>
+            </button>
+            <button class="action-btn meditate" id="btnMeditate" onclick="meditate()">
+                <span class="action-icon">🌟</span>
+                <span>闭关</span>
+                <span class="cooldown-text" id="meditateCd"></span>
+            </button>
+            <button class="action-btn adventure" id="btnAdventure" onclick="adventure()">
+                <span class="action-icon">🗺️</span>
+                <span>历练</span>
+                <span class="cooldown-text" id="adventureCd"></span>
+            </button>
+            <button class="action-btn battle" id="btnBattle" onclick="enterBattle()">
+                <span class="action-icon">⚔️</span>
+                <span>战斗</span>
+            </button>
+            <button class="action-btn breakthrough" id="btnBreakthrough" onclick="breakthrough()">
+                <span class="action-icon">⚡</span>
+                <span>突破</span>
+            </button>
+            <button class="action-btn rest" id="btnRest" onclick="rest()">
+                <span class="action-icon">💤</span>
+                <span>休息</span>
+            </button>
+        </div>
+
+        <!-- 战斗选择面板 -->
+        <div class="battle-select-overlay" id="battleSelectOverlay" style="display: none;">
+            <div class="battle-select-panel">
+                <h3>选择战斗区域</h3>
+                <div class="battle-areas" id="battleAreas">
+                    <!-- 动态生成 -->
+                </div>
+                <button class="btn btn-secondary" onclick="closeBattleSelect()">返回</button>
+            </div>
+        </div>
+
+        <!-- 装备面板（默认隐藏） -->
+        <div class="tab-panel" id="equipmentPanel" style="display: none;">
+            <h3 class="panel-title">我的装备</h3>
+            <div class="equipment-tabs">
+                <button class="eq-tab active" data-type="all">全部</button>
+                <button class="eq-tab" data-type="weapon">武器</button>
+                <button class="eq-tab" data-type="armor">防具</button>
+                <button class="eq-tab" data-type="accessory">饰品</button>
+            </div>
+            <div class="equipment-list" id="equipmentList">
+                <p class="empty-text">暂无装备</p>
+            </div>
+        </div>
+
+        <!-- 技能面板（默认隐藏） -->
+        <div class="tab-panel" id="skillsPanel" style="display: none;">
+            <h3 class="panel-title">修行秘技</h3>
+            <div class="skills-list" id="skillsList">
+                <p class="empty-text">暂无技能</p>
+            </div>
+        </div>
+
+        <!-- 境界面板（默认隐藏） -->
+        <div class="tab-panel" id="infoPanel" style="display: none;">
+            <h3 class="panel-title">修行境界</h3>
+            <div class="realms-list" id="realmsList"></div>
+        </div>
+
+        <!-- 菜单面板 -->
+        <div class="menu-overlay" id="menuOverlay" style="display: none;">
+            <div class="menu-panel">
+                <h3>菜单</h3>
+                <button class="menu-item" onclick="logout()">退出登录</button>
+                <button class="menu-item" onclick="closeMenu()">返回游戏</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>

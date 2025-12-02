@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>创建角色 - 剑来·修仙录</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="game-header">
+            <h1>⚔️ 剑来·修仙录</h1>
+        </header>
+
+        <main class="create-character-content">
+            <div class="auth-card wide-card">
+                <h2>开创修仙之路</h2>
+                <p class="auth-subtitle">选择你的道号与门派</p>
+
+                <form id="createCharacterForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="name">道号</label>
+                        <input type="text" id="name" name="name" 
+                               placeholder="1-12个字符" minlength="1" maxlength="12" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>选择门派</label>
+                        <div class="sect-grid">
+                            {% for sect_name, sect_info in sects.items() %}
+                            <div class="sect-option" data-sect="{{ sect_name }}">
+                                <div class="sect-name">{{ sect_name }}</div>
+                                <div class="sect-desc">{{ sect_info.description }}</div>
+                                <div class="sect-bonus">
+                                    {% if sect_info.bonus_type == 'attack' %}
+                                    攻击 +{{ sect_info.bonus_value }}
+                                    {% elif sect_info.bonus_type == 'defense' %}
+                                    防御 +{{ sect_info.bonus_value }}
+                                    {% elif sect_info.bonus_type == 'luck' %}
+                                    气运 +{{ sect_info.bonus_value }}
+                                    {% elif sect_info.bonus_type == 'spirit' %}
+                                    神识 +{{ sect_info.bonus_value }}
+                                    {% elif sect_info.bonus_type == 'exp' %}
+                                    经验 +{{ sect_info.bonus_value }}%
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <input type="hidden" id="sect" name="sect" value="散修">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">开始修行</button>
+                </form>
+
+                <div id="message" class="message"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+    <script>
+        // 门派选择
+        document.querySelectorAll('.sect-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.sect-option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+                document.getElementById('sect').value = this.dataset.sect;
+            });
+        });
+
+        // 默认选中散修
+        document.querySelector('.sect-option[data-sect="散修"]').classList.add('selected');
+
+        document.getElementById('createCharacterForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const sect = document.getElementById('sect').value;
+            
+            try {
+                const response = await api.post('/api/character/create', { name, sect });
+                
+                if (response.success) {
+                    showMessage(response.message, 'success');
+                    setTimeout(() => {
+                        window.location.href = '/game';
+                    }, 1000);
+                } else {
+                    showMessage(response.message, 'error');
+                }
+            } catch (error) {
+                showMessage('网络错误，请稍后重试', 'error');
+            }
+        });
+    </script>
+</body>
+</html>

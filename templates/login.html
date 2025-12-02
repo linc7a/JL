@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>登录 - 剑来·修仙录</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="game-header">
+            <a href="{{ url_for('index') }}" class="back-link">← 返回</a>
+            <h1>⚔️ 剑来·修仙录</h1>
+        </header>
+
+        <main class="auth-content">
+            <div class="auth-card">
+                <h2>道友请留步</h2>
+                <p class="auth-subtitle">请报上名号</p>
+
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="username">用户名</label>
+                        <input type="text" id="username" name="username" placeholder="请输入用户名" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">密码</label>
+                        <input type="password" id="password" name="password" placeholder="请输入密码" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">登录</button>
+                </form>
+
+                <div class="auth-link">
+                    <p>还未踏入修仙界？<a href="{{ url_for('register_page') }}">立即注册</a></p>
+                </div>
+
+                <div id="message" class="message"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            try {
+                const response = await api.post('/api/login', { username, password });
+                
+                if (response.success) {
+                    showMessage('登录成功，正在进入仙界...', 'success');
+                    setTimeout(() => {
+                        if (response.has_character) {
+                            window.location.href = '/game';
+                        } else {
+                            window.location.href = '/create-character';
+                        }
+                    }, 1000);
+                } else {
+                    showMessage(response.message, 'error');
+                }
+            } catch (error) {
+                showMessage('网络错误，请稍后重试', 'error');
+            }
+        });
+    </script>
+</body>
+</html>

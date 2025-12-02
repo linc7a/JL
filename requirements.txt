@@ -1,0 +1,16 @@
+# 剑来·修仙录 - Python依赖
+
+# Flask Web框架
+Flask==3.0.0
+Flask-SQLAlchemy==3.1.1
+Werkzeug==3.0.1
+
+# 数据库驱动
+# SQLite (默认，无需额外安装)
+
+# TiDB/MySQL 连接 (可选，使用TiDB时需要)
+PyMySQL==1.1.0
+cryptography==41.0.7
+
+# 其他工具
+python-dotenv==1.0.0
